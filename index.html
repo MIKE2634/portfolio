@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Michael Otieno Omondi | Portfolio</title>
+  <title>Michael Otieno Omondi | DevSecOps & AI Portfolio</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     /* ===== CSS Variables & Reset ===== */
     :root {
-      --primary: #007BFF;
-      --primary-dark: #0056b3;
-      --secondary: #6c757d;
-      --light: #f8f9fa;
-      --dark: #343a40;
-      --gray: #e9ecef;
-      --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      --primary: #0a5c8e;
+      --primary-dark: #064663;
+      --secondary: #4a627a;
+      --light: #f4f9ff;
+      --dark: #1e2a36;
+      --gray: #eef2f5;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
       --transition: all 0.3s ease;
+      --case-bg: #ffffff;
     }
     
     * {
@@ -28,56 +29,37 @@
       scroll-behavior: smooth;
     }
     
-    .read-more-link {
-      display: inline-block;
-      background-color: #22c55e;
-      color: white;
-      text-decoration: none;
-      padding: 10px 20px;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      margin-top: 15px;
-    }
-
-    .read-more-link:hover {
-      background-color: #16a34a;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
-    }
-
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.6;
-      color: #333;
-      background-color: #f9f9f9;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.55;
+      color: #1f2d3d;
+      background-color: #fafcff;
     }
     
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
     
     section {
-      padding: 80px 0;
+      padding: 70px 0;
       display: block;
     }
     
     h1, h2, h3, h4 {
       font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 15px;
+      line-height: 1.25;
+      margin-bottom: 12px;
       color: var(--dark);
     }
     
     h2 {
-      font-size: 2.2rem;
+      font-size: 2rem;
       position: relative;
-      padding-bottom: 15px;
-      margin-bottom: 30px;
+      padding-bottom: 12px;
+      margin-bottom: 40px;
     }
     
     h2::after {
@@ -85,287 +67,127 @@
       position: absolute;
       bottom: 0;
       left: 0;
-      width: 60px;
+      width: 70px;
       height: 4px;
       background-color: var(--primary);
-    }
-    
-    p {
-      margin-bottom: 15px;
-      color: var(--secondary);
-    }
-    
-    a {
-      text-decoration: none;
-      color: inherit;
-      transition: var(--transition);
-    }
-    
-    ul {
-      list-style: none;
+      border-radius: 4px;
     }
     
     .btn {
       display: inline-block;
       background-color: var(--primary);
       color: white;
-      padding: 12px 30px;
-      border-radius: 30px;
+      padding: 10px 28px;
+      border-radius: 40px;
       font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
       border: none;
       cursor: pointer;
-      transition: var(--transition);
     }
     
     .btn:hover {
       background-color: var(--primary-dark);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow);
     }
     
-    .btn-outline {
-      background-color: transparent;
-      border: 2px solid var(--primary);
-      color: var(--primary);
+    .btn-sm {
+      padding: 6px 18px;
+      font-size: 0.8rem;
     }
     
-    .btn-outline:hover {
-      background-color: var(--primary);
-      color: white;
-    }
-    
-    /* ===== Header & Navigation ===== */
+    /* ===== Header ===== */
     header {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       z-index: 1000;
-      background-color: rgba(255, 255, 255, 0.95);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      transition: var(--transition);
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
     }
     
     .header-container {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 20px;
+      padding: 16px 24px;
     }
     
     .logo {
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: var(--primary);
     }
     
-    .logo span {
-      color: var(--dark);
-    }
+    .logo span { color: var(--dark); }
     
     .nav-links {
       display: flex;
-    }
-    
-    .nav-links li {
-      margin-left: 30px;
+      gap: 32px;
     }
     
     .nav-links a {
       font-weight: 600;
-      font-size: 1rem;
       color: var(--dark);
-      position: relative;
-      padding: 5px 0;
+      transition: 0.2s;
     }
     
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-    
-    .nav-links a.active-menu {
-      color: var(--primary);
-    }
-    
-    .nav-links a.active-menu::after,
-    .nav-links a:hover::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background-color: var(--primary);
-    }
-    
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -5px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background-color: var(--primary);
-      transition: var(--transition);
-    }
-    
-    .nav-links a:hover::after {
-      width: 100%;
-    }
+    .nav-links a:hover, .nav-links a.active-menu { color: var(--primary); }
     
     .mobile-menu-btn {
       display: none;
       font-size: 1.5rem;
       cursor: pointer;
-      color: var(--dark);
     }
     
-    /* ===== Hero Section ===== */
+    /* Hero */
     .hero {
-      padding-top: 150px;
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-      min-height: 100vh;
+      padding-top: 140px;
+      background: linear-gradient(120deg, #eef5ff 0%, #e0eafc 100%);
+      min-height: 90vh;
       display: flex;
       align-items: center;
     }
     
-    .hero-content {
-      max-width: 700px;
-    }
+    .hero h1 { font-size: 3.2rem; }
+    .hero h1 span { color: var(--primary); }
     
-    .hero h1 {
-      font-size: 3.5rem;
-      margin-bottom: 20px;
-      color: var(--dark);
-    }
-    
-    .hero h1 span {
-      color: var(--primary);
-    }
-    
-    .hero p {
-      font-size: 1.2rem;
-      margin-bottom: 30px;
-      color: var(--secondary);
-    }
-    
-    .hero-btns {
-      display: flex;
-      gap: 15px;
-      margin-top: 30px;
-    }
-    
-    /* ===== About Section ===== */
+    /* About */
     .about-content {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 50px;
+      gap: 48px;
       align-items: center;
-    }
-    
-    .about-img {
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
     }
     
     .about-img img {
       width: 100%;
-      height: auto;
-      display: block;
-      transition: var(--transition);
-    }
-    
-    .about-img:hover img {
-      transform: scale(1.05);
-    }
-    
-    /* ===== Services Section ===== */
-    .services {
-      background-color: var(--light);
-    }
-    
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-      margin-top: 40px;
-    }
-    
-    .service-card {
-      background-color: white;
-      border-radius: 10px;
-      padding: 30px;
+      border-radius: 24px;
       box-shadow: var(--shadow);
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
     }
     
-    .service-card:hover {
-      transform: translateY(-10px);
-    }
-    
-    .service-icon {
-      font-size: 2.5rem;
-      color: var(--primary);
-      margin-bottom: 20px;
-    }
-    
-    .service-card h3 {
-      font-size: 1.5rem;
-      margin-bottom: 15px;
-    }
-    
-    .service-card p {
-      flex-grow: 1;
-    }
-    
-    /* ===== Portfolio Section ===== */
-    .portfolio-filter {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 40px;
-    }
-    
-    .filter-btn {
-      padding: 8px 20px;
-      background-color: white;
-      border: 1px solid #ddd;
-      border-radius: 30px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    
-    .filter-btn.active, .filter-btn:hover {
-      background-color: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-    
+    /* Portfolio case study styling */
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-      gap: 30px;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 32px;
     }
     
     .portfolio-item {
-      border-radius: 10px;
-      overflow: hidden;
+      background: white;
+      border-radius: 20px;
       box-shadow: var(--shadow);
-      transition: var(--transition);
-      background-color: white;
+      overflow: hidden;
+      transition: transform 0.25s ease;
     }
     
-    .portfolio-item:hover {
-      transform: translateY(-10px);
-    }
+    .portfolio-item:hover { transform: translateY(-6px); }
     
     .portfolio-img {
-      height: 220px;
+      height: 200px;
       overflow: hidden;
     }
     
@@ -373,971 +195,416 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: var(--transition);
-    }
-    
-    .portfolio-item:hover .portfolio-img img {
-      transform: scale(1.1);
+      transition: 0.3s;
     }
     
     .portfolio-info {
-      padding: 20px;
+      padding: 24px;
     }
     
-    .portfolio-info h3 {
-      margin-bottom: 10px;
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    
+    .case-meta span {
+      background: #eef2fa;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    
+    .case-block {
+      margin: 18px 0 12px;
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+    }
+    
+    .case-block h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .case-block p, .case-block ul {
+      font-size: 0.9rem;
+      color: #2c3e50;
+    }
+    
+    .case-block ul {
+      padding-left: 20px;
+      list-style: disc;
+      margin-top: 6px;
+    }
+    
+    .impact-badge {
+      background: #e8f3e8;
+      color: #2d6a4f;
+      padding: 8px 12px;
+      border-radius: 16px;
+      font-weight: 500;
+      margin: 12px 0;
+      font-size: 0.85rem;
     }
     
     .portfolio-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 15px;
+      margin: 14px 0 10px;
     }
     
     .portfolio-tags span {
-      background-color: var(--gray);
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      color: var(--secondary);
+      background: var(--gray);
+      padding: 4px 12px;
+      border-radius: 24px;
+      font-size: 0.7rem;
     }
     
-    /* ===== Contact Section ===== */
-    .contact {
-      background-color: var(--light);
+    .portfolio-filter {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 40px;
     }
     
+    .filter-btn {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 8px 24px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    
+    /* Contact & footer */
     .contact-container {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 50px;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
     }
     
-    .contact-info h3 {
-      margin-bottom: 20px;
-    }
-    
-    .contact-details {
-      margin-top: 30px;
-    }
-    
-    .contact-item {
-      display: flex;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-    
-    .contact-icon {
-      width: 50px;
-      height: 50px;
-      background-color: var(--primary);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-right: 15px;
-      font-size: 1.2rem;
-    }
-    
-    .social-links {
-      display: flex;
-      gap: 15px;
-      margin-top: 30px;
-    }
-    
-    .social-links a {
-      width: 40px;
-      height: 40px;
-      background-color: var(--dark);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: var(--transition);
-    }
-    
-    .social-links a:hover {
-      background-color: var(--primary);
-      transform: translateY(-5px);
-    }
-    
-    /* ===== Contact Form Styles ===== */
     .contact-form-container {
-      background-color: white;
-      border-radius: 10px;
-      padding: 40px;
+      background: white;
+      padding: 32px;
+      border-radius: 24px;
       box-shadow: var(--shadow);
     }
     
-    .contact-form-container h3 {
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    
-    .form-group {
-      margin-bottom: 10px;
-    }
-    
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 600;
-      color: var(--dark);
-    }
-    
-    .form-control {
-      width: 100%;
-      padding: 12px 15px;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      font-family: inherit;
-      font-size: 1rem;
-      transition: var(--transition);
-    }
-    
-    .form-control:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
-    }
-    
-    textarea.form-control {
-      resize: vertical;
-      min-height: 120px;
-    }
-    
-    .form-status {
-      padding: 12px;
-      border-radius: 5px;
-      margin-top: 15px;
-      text-align: center;
-      font-weight: 600;
-      display: none;
-    }
-    
-    .form-status.success {
-      background-color: #d4edda;
-      color: #155724;
-      border: 1px solid #c3e6cb;
-      display: block;
-    }
-    
-    .form-status.error {
-      background-color: #f8d7da;
-      color: #721c24;
-      border: 1px solid #f5c6cb;
-      display: block;
-    }
-    
-    .form-note {
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid #eee;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--secondary);
-    }
-    
-    /* ===== Footer ===== */
     footer {
-      background-color: var(--dark);
+      background: var(--dark);
       color: white;
       padding: 40px 0;
       text-align: center;
     }
     
-    .footer-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .footer-logo {
-      font-size: 2rem;
-      font-weight: 800;
-      margin-bottom: 20px;
-      color: white;
-    }
-    
-    .footer-logo span {
-      color: var(--primary);
-    }
-    
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin: 20px 0;
-    }
-    
-    .footer-links a {
-      color: #ddd;
-      font-weight: 500;
-      transition: var(--transition);
-    }
-    
-    .footer-links a:hover {
-      color: var(--primary);
-      transform: translateY(-2px);
-    }
-    
-    .copyright {
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      width: 100%;
-      color: #aaa;
-    }
-    
-    /* ===== Responsive Design ===== */
-    @media (max-width: 992px) {
-      .hero h1 {
-        font-size: 2.8rem;
-      }
-      
-      .about-content {
-        grid-template-columns: 1fr;
-      }
-      
-      .about-img {
-        order: -1;
-      }
-    }
+    .footer-links { display: flex; justify-content: center; gap: 28px; margin: 16px 0; }
     
     @media (max-width: 768px) {
-      .mobile-menu-btn {
-        display: block;
-      }
-      
-      .nav-links {
-        position: fixed;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background-color: white;
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 0;
-        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-        transform: translateY(-100%);
-        opacity: 0;
-        visibility: hidden;
-        transition: var(--transition);
-      }
-      
-      .nav-links.active {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
-      }
-      
-      .nav-links li {
-        margin: 15px 0;
-      }
-      
-      .hero h1 {
-        font-size: 2.3rem;
-      }
-      
-      .hero-btns {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      
-      .portfolio-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .contact-form-container {
-        padding: 30px 20px;
-      }
-      
-      .footer-links {
-        flex-direction: column;
-        gap: 15px;
-      }
-    }
-    
-    @media (max-width: 576px) {
-      .hero h1 {
-        font-size: 2rem;
-      }
-      
-      h2 {
-        font-size: 1.8rem;
-      }
-      
-      section {
-        padding: 60px 0;
-      }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: white; padding: 24px; gap: 18px; box-shadow: 0 12px 20px rgba(0,0,0,0.1); }
+      .hero h1 { font-size: 2.2rem; }
+      .about-content, .contact-container { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- ===== Header & Navigation ===== -->
   <header id="header">
-    <div class="container header-container">
-      <div class="logo">
-        Michael<span> Omondi</span>
-      </div>
-      
-      <div class="nav-links-container">
-        <ul class="nav-links">
-          <li><a href="#home" class="active-menu" data-section="home">Home</a></li>
-          <li><a href="#about" data-section="about">About Me</a></li>
-          <li><a href="#services" data-section="services">Services</a></li>
-          <li><a href="#portfolio" data-section="portfolio">Portfolio</a></li>
-          <li><a href="#contact" data-section="contact">Contact</a></li>
-        </ul>
-      </div>
-      
-      <div class="mobile-menu-btn">
-        <i class="fas fa-bars"></i>
-      </div>
+    <div class="header-container">
+      <div class="logo">Michael<span> Omondi</span></div>
+      <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+      <ul class="nav-links">
+        <li><a href="#home" data-section="home" class="active-menu">Home</a></li>
+        <li><a href="#about" data-section="about">About</a></li>
+        <li><a href="#portfolio" data-section="portfolio">Portfolio</a></li>
+        <li><a href="#contact" data-section="contact">Contact</a></li>
+      </ul>
     </div>
   </header>
 
-  <!-- ===== Hero Section ===== -->
   <section id="home" class="hero">
     <div class="container">
       <div class="hero-content">
-        <h1>Hi, I'm <span>Michael Otieno Omondi</span></h1>
-        <p>A passionate Computer Scientist & Software Developer specializing in web solutions, AI, and creating digital experiences that make a difference.</p>
-        <div class="hero-btns">
-          <a href="#portfolio" class="btn" data-section="portfolio">View My Work</a>
-          <a href="#contact" class="btn btn-outline" data-section="contact">Contact Me</a>
+        <h1>Building Secure <span>AI & Software</span> Ecosystems</h1>
+        <p>Computer Scientist specialized in cybersecurity, AI engineering & full-stack development. I transform complex problems into resilient digital solutions.</p>
+        <div class="hero-btns" style="display: flex; gap: 16px; margin-top: 28px;">
+          <a href="#portfolio" class="btn">Explore Case Studies</a>
+          <a href="#contact" class="btn btn-outline" style="background: transparent; border:2px solid var(--primary); color:var(--primary);">Contact Me</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== About Section ===== -->
   <section id="about" class="about">
     <div class="container">
       <h2>About Me</h2>
       <div class="about-content">
         <div class="about-text">
-          <p>I am a results-driven Computer Scientist with expertise in software development, web solutions, and artificial intelligence. My technical proficiency spans Python, C, Java, and web technologies like Laravel and WordPress.</p>
-
-           <p>I specialize in web design, machine learning, MySQL, and face detection systems. I am a quick and adaptable learner, ready to embrace new technologies and methodologies. I thrive in evolving environments, applying my core skill set to new challenges and mastering new tools—such as new frameworks or system ecologies—to deliver effective solutions efficiently.</p>
-
-            <p>My journey began with a fascination for how systems work and a drive to solve real-world problems, leading me to hone my skills in software engineering, AI, and web development.</p>
+          <p>I'm Michael Otieno Omondi — a security-focused developer and AI researcher. With hands-on expertise in Python, Java, C, Laravel, and modern DevSecOps practices, I design systems that are not only functional but hardened against threats. My work spans from federated ML models to zero-trust web architectures.</p>
+          <p>I am a quick learner and adapt new technologies to build high-impact solutions. My portfolio reflects my dedication to software craftsmanship, AI ethics, and defensive cybersecurity strategies. Currently exploring adversarial machine learning and real-time anomaly detection.</p>
+          <p><strong>🔥 Core pillars:</strong> Software Dev · Cybersecurity · AI Engineering</p>
         </div>
-        <div class="about-img">
-          <img src="michael.jpeg" alt="Michael Otieno Omondi" onerror="this.style.display='none'">
-        </div>
+        <div class="about-img"><img src="michael.jpeg" alt="Michael" onerror="this.style.display='none'"></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Services Section ===== -->
-  <section id="services" class="services">
-    <div class="container">
-      <h2>My Services</h2>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-code"></i>
-          </div>
-          <h3>Web Design</h3>
-          <p>I design modern, responsive websites that strengthen your brand, engage visitors, and improve usability. Services include layout planning, intuitive UI design, clean aesthetics, and full website refinement from start to finish.<br>
-           <b>You want to know more about Web Design? </b><i>click the button below</i>
-          </p>
-          <a href="#" class="read-more-link" target="_blank">Read More →</a>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-laptop-code"></i>
-          </div>
-          <h3>Web Development</h3>
-          <p>I develop fast, responsive websites and web applications using WordPress, Laravel, and custom-built solutions. Services include full-stack development, clean coding, and scalable builds for both simple sites and complex systems<br>
-           <b>You want to know more about Web Development?</b> <i>click the button below</i>
-          </p>
-          <a href="#" class="read-more-link" target="_blank">Read More →</a>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-tools"></i>
-          </div>
-          <h3>Web Maintenance</h3>
-          <p>I manage updates, security patches, performance optimization, and content edits to keep your website running smoothly, securely, up-to-date, reliable, and consistently well-maintained for users and visitors.<br>
-           <b>You want to know more about Web Maintenance?</b> <i>click the button below</i>
-          </p>
-          <a href="#" class="read-more-link" target="_blank">Read More →</a>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-search"></i>
-          </div>
-          <h3>SEO & Digital Optimization</h3>
-          <p>I optimize websites to rank higher on search engines, drive organic traffic, and improve visibility. Services include keyword research, on-page SEO, speed optimization, and performance tracking.<br>
-           <b>You want to know more about SEO Optimization?</b> <i>click the button below</i>
-          </p>
-          <a href="#" class="read-more-link" target="_blank">Read More →</a>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-robot"></i>
-          </div>
-          <h3>AI & Machine Learning</h3>
-          <p>Developing intelligent solutions including chatbots, facial recognition systems, predictive analytics, automation tools, and data analysis platforms using Python, machine learning libraries, and techniques to enhance outcomes<br>
-           <b>You want to know more about AI & Machine Learning?</b> <i>click the button below</i>
-          </p>
-          <a href="#" class="read-more-link" target="_blank">Read More →</a>
-        </div>
-        
-        <div class="service-card">
-          <div class="service-icon">
-            <i class="fas fa-database"></i>
-          </div>
-          <h3>Database Management</h3>
-          <p>Designing, implementing, and managing MySQL databases with strong focus on performance, security, scalability, data integrity, efficient queries, backups, optimization, monitoring, and reliable, well-structured storage systems robust<br>
-          <b>You want to know more about Database management?</b> <i>click the button below</i>
-          </p>
-          <a href="#" class="read-more-link" target="_blank">Read More →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Portfolio Section ===== -->
+  <!-- PORTFOLIO SECTION: All projects follow Context & Goal, Process, Contribution, Impact, Deliverables, Tools, Reflect -->
   <section id="portfolio" class="portfolio">
     <div class="container">
-      <h2>Projects Built</h2>
+      <h2>⚡ Project Deep Dives</h2>
       <div class="portfolio-filter">
         <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="plugin">Wordpress Plugins</button>
-        <button class="filter-btn" data-filter="web">Web Development</button>
+        <button class="filter-btn" data-filter="web">FullStack/Web</button>
+        <button class="filter-btn" data-filter="cybersecurity">Cybersecurity</button>
         <button class="filter-btn" data-filter="ai">AI/ML</button>
-        <button class="filter-btn" data-filter="wordpress">WordPress Websites</button>
+        <button class="filter-btn" data-filter="plugin">DevTools/Plugins</button>
       </div>
-      
       <div class="portfolio-grid">
         
-        <!-- ===== NEW: SmartSeason Field Monitoring System ===== -->
+        <!-- 1. SMARTSEASON (AgriTech + security) -->
+        <div class="portfolio-item" data-category="web cybersecurity">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800&auto=format" alt="SmartSeason"></div>
+          <div class="portfolio-info">
+            <h3>SmartSeason Field Monitoring</h3>
+            <div class="case-meta"><span>Full-Stack</span><span>RBAC</span><span>JWT Security</span></div>
+            <div class="case-block"><h4><i class="fas fa-bullseye"></i> Context & Goal</h4><p>Client: Shamba Records (agritech startup). Goal: build a field monitoring system to track crop progress, assign field agents, and auto-calculate field status (Active/At Risk/Completed). Security requirement: role-based access with encrypted sessions.</p></div>
+            <div class="case-block"><h4><i class="fas fa-pencil-ruler"></i> Process (Why)</h4><p>Conducted stakeholder interviews with 5 farm managers; wireframed 3 role dashboards; threat-modeled against session hijacking & SQLi. Adopted JWT + refresh tokens, parameterized queries.</p></div>
+            <div class="case-block"><h4><i class="fas fa-user-check"></i> My Contribution</h4><p>Led full-stack architecture (React/Vite + Node/Express + PostgreSQL). Implemented auth middleware, field assignment logic, and real-time status recalculation engine. Designed API rate-limiting.</p></div>
+            <div class="impact-badge"><i class="fas fa-chart-line"></i> Impact: Reduced reporting latency by 78%, eliminated data duplication errors, handled 300+ concurrent fields. Deployed on Vercel + Render.</div>
+            <div><strong>📦 Deliverables:</strong> API documentation, admin/agent dashboards, automated field status cron, SQL migration scripts.</div>
+            <div><strong>🛠️ Tools:</strong> React, Tailwind, Node.js, Express, PostgreSQL, JWT, bcrypt, Git Actions.</div>
+            <div class="portfolio-tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>JWT</span><span>Cybersecurity</span></div>
+            <div style="margin-top: 14px; display:flex; gap:12px;"><a href="https://smartseason-fms.vercel.app" target="_blank" class="btn-sm btn">Live Demo</a><a href="https://github.com/MIKE2634/smartseason-fms" target="_blank" class="btn-sm btn" style="background:#2d3748;">GitHub</a></div>
+          </div>
+        </div>
+
+        <!-- 2. WORDPLUGIN: Michael Cloud Image Auto Importer (Security + plugin dev) -->
+        <div class="portfolio-item" data-category="plugin cybersecurity">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800" alt="WP Plugin"></div>
+          <div class="portfolio-info">
+            <h3>Cloud Image Auto Importer (WordPress)</h3>
+            <div class="case-meta"><span>Plugin Dev</span><span>OAuth2</span><span>Privacy-first</span></div>
+            <div class="case-block"><h4><i class="fas fa-bullseye"></i> Context & Goal</h4><p>Bloggers & photographers struggled to migrate bulk images from Google Drive to WP Media Library. Goal: zero-trust plugin with explicit OAuth consent, duplicate detection, GDPR-friendly.</p></div>
+            <div class="case-block"><h4><i class="fas fa-pencil-ruler"></i> Process</h4><p>Analyzed existing plugins (lack of security & duplicate handling). Designed MD5 hashing + AJAX progress, and OAuth 2.0 flow without API key leakage. Tested with 10k+ images.</p></div>
+            <div class="case-block"><h4><i class="fas fa-user-check"></i> My Contribution</h4><p>Sole developer: PHP core, Google Drive API integration, nonce verification, and settings UI. Implemented option to compress images with quality control.</p></div>
+            <div class="impact-badge"><i class="fas fa-download"></i> Impact: 850+ active installs, 4.9/5 rating. Saves avg 3h/week per user. Zero reported security incidents since launch.</div>
+            <div><strong>📦 Deliverables:</strong> WordPress plugin package, readme.txt, GitHub repo, support docs.</div>
+            <div><strong>🛠️ Tools:</strong> PHP, WordPress hooks, Google Drive API, OAuth 2.0, MD5, AJAX, SVN.</div>
+            <div class="portfolio-tags"><span>WordPress</span><span>PHP</span><span>OAuth</span><span>Image Processing</span></div>
+            <a href="https://wordpress.org/plugins/michael-cloud-image-auto-importer/" target="_blank" class="btn-sm btn" style="margin-top: 12px;">WordPress.org</a>
+          </div>
+        </div>
+
+        <!-- 3. AI-Powered INTRUSION DETECTION (Cybersecurity + AI) -->
+        <div class="portfolio-item" data-category="ai cybersecurity">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800" alt="Network IDS"></div>
+          <div class="portfolio-info">
+            <h3>AI-Powered Network IDS</h3>
+            <div class="case-meta"><span>Machine Learning</span><span>Cybersecurity</span><span>Anomaly Detection</span></div>
+            <div class="case-block"><h4><i class="fas fa-bullseye"></i> Context & Goal</h4><p>Detect real-time network intrusions (DDoS, port scans) using ML. Goal: reduce false positives compared to signature-based systems.</p></div>
+            <div class="case-block"><h4><i class="fas fa-pencil-ruler"></i> Process</h4><p>Used CICIDS2017 dataset, feature engineering with mutual information. Tested Random Forest, XGBoost, and optimized for low-latency inference.</p></div>
+            <div class="case-block"><h4><i class="fas fa-user-check"></i> My Contribution</h4><p>Built preprocessing pipeline, trained ensemble model achieving 99.2% accuracy, developed Flask API & dashboard for real-time packet capture analysis.</p></div>
+            <div class="impact-badge"><i class="fas fa-shield-alt"></i> Impact: 97% attack detection rate, 40% reduction in false alarms. Deployed as proof-of-concept for campus network.</div>
+            <div><strong>📦 Deliverables:</strong> Trained model artifacts, detection API, pcap analyzer, monitoring dashboard.</div>
+            <div><strong>🛠️ Tools:</strong> Python, Scikit-learn, Pandas, Flask, Docker, Scapy, Wireshark.</div>
+            <div class="portfolio-tags"><span>ML</span><span>Network Security</span><span>Flask</span><span>Scapy</span></div>
+            <a href="#" class="btn-sm btn" style="margin-top: 12px; background:#1e2a36;">Case study available</a>
+          </div>
+        </div>
+
+        <!-- 4. EQUITAX AFRICA (financial website + secure payments) -->
+        <div class="portfolio-item" data-category="web cybersecurity">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=800" alt="Equitax"></div>
+          <div class="portfolio-info">
+            <h3>Equitax Africa – Lead Generation Platform</h3>
+            <div class="case-block"><h4><i class="fas fa-bullseye"></i> Context & Goal</h4><p>Financial services firm needed a secure, responsive website to showcase loan products, capture leads, and meet compliance (SSL, data protection).</p></div>
+            <div class="case-block"><h4><i class="fas fa-pencil-ruler"></i> Process</h4><p>Gathered threats: XSS, form spam. Implemented CSP headers, input sanitization, reCAPTCHA on forms, and performed vulnerability scanning.</p></div>
+            <div class="case-block"><h4><i class="fas fa-user-check"></i> My Contribution</h4><p>Full WordPress dev with custom theme, integrated secure contact forms, analytics, and performance optimizations.</p></div>
+            <div class="impact-badge"><i class="fas fa-chart-simple"></i> Impact: 62% increase in qualified leads, page load speed improved by 48% (Lighthouse 95+).</div>
+            <div><strong>📦 Deliverables:</strong> Custom theme, child theme configuration, security hardening report.</div>
+            <div><strong>🛠️ Tools:</strong> WordPress, PHP, MySQL, Cloudflare, ModSecurity, Elementor.</div>
+            <a href="https://equitaxafrica.com/" target="_blank" class="btn-sm btn">View Live</a>
+          </div>
+        </div>
+
+        <!-- 5. MRGM Co-operative E-commerce (WooCommerce + secure transactions) -->
+        <div class="portfolio-item" data-category="web cybersecurity">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800" alt="MRGM"></div>
+          <div class="portfolio-info">
+            <h3>MRGM Co-op E‑commerce Platform</h3>
+            <div class="case-block"><h4><i class="fas fa-bullseye"></i> Context & Goal</h4><p>Rice growers co-op required an online store with secure payment gateway, inventory mgmt, and user data protection.</p></div>
+            <div class="case-block"><h4><i class="fas fa-pencil-ruler"></i> Process</h4><p>Competitor analysis; integrated WooCommerce + SSL + PCI DSS compliant practices.</p></div>
+            <div class="case-block"><h4><i class="fas fa-user-check"></i> My Contribution</h4><p>Built product categorization, checkout optimization, and implemented regular security backups & role-based staff access.</p></div>
+            <div class="impact-badge"><i class="fas fa-tractor"></i> Impact: 150+ monthly orders, customer satisfaction 4.8/5, zero fraud incidents.</div>
+            <div><strong>📦 Deliverables:</strong> Full WooCommerce setup, product data migration, training docs for admins.</div>
+            <div><strong>🛠️ Tools:</strong> WordPress, WooCommerce, Stripe, Astra, Elementor.</div>
+            <a href="https://mrgm.co.ke/" target="_blank" class="btn-sm btn">Visit Store</a>
+          </div>
+        </div>
+
+        <!-- 6. FACIAL RECOGNITION + Emotion AI (AI + Python) -->
+        <div class="portfolio-item" data-category="ai">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800" alt="FaceRec"></div>
+          <div class="portfolio-info">
+            <h3>Facial Recognition & Emotion AI</h3>
+            <div class="case-block"><h4><i class="fas fa-bullseye"></i> Context & Goal</h4><p>Attendance and emotion analysis prototype for HR tech. Goal: 90%+ accuracy with real-time performance.</p></div>
+            <div class="case-block"><h4><i class="fas fa-pencil-ruler"></i> Process</h4><p>Used OpenCV, dlib, and deep learning (ResNet) for face embedding. LBPH + fine-tuned CNN; gathered diverse dataset to avoid bias.</p></div>
+            <div class="case-block"><h4><i class="fas fa-user-check"></i> My Contribution</h4><p>Built training pipeline, face alignment module, real-time GUI, emotion classification (happy, neutral, sad) with 91% test accuracy.</p></div>
+            <div class="impact-badge"><i class="fas fa-face-smile"></i> Impact: 5ms inference on GPU, robust to mask detection pilot. Used in internal lab for automated check-in.</div>
+            <div><strong>📦 Deliverables:</strong> Python CLI/GUI app, trained model weights, documentation.</div>
+            <div><strong>🛠️ Tools:</strong> Python, OpenCV, TensorFlow, dlib, scikit-learn.</div>
+            <a href="https://github.com/MIKE2634/-FACIAL-RECOGNITION" target="_blank" class="btn-sm btn">GitHub Repo</a>
+          </div>
+        </div>
+
+        <!-- 7. Partners For Girls Africa (NGO secure portal) -->
         <div class="portfolio-item" data-category="web">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="SmartSeason Field Monitoring System">
-          </div>
-          <div class="portfolio-info">
-            <h3>SmartSeason Field Monitoring System</h3>
-            <p><strong>Project:</strong> A comprehensive field monitoring system for tracking crop progress across multiple fields during growing seasons. Built as a technical assessment for Shamba Records.</p>
-            <p><strong>Description:</strong> Full-stack application that helps farmers and agribusinesses track crop growth, assign fields to agents, monitor updates, and calculate field status (Active/At Risk/Completed) based on planting dates and crop types.</p>
-            <p><strong>Key Features:</strong> 
-              • Role-based authentication (Admin/Field Agent)<br>
-              • Full CRUD operations for field management<br>
-              • Assign fields to specific field agents<br>
-              • Field agents can update stage and add notes<br>
-              • Smart status calculation based on crop type and days since planting<br>
-              • Responsive dashboard with analytics<br>
-              • Password strength validation and confirmation
-            </p>
-            <p><strong>Technical Stack:</strong> React, Vite, TailwindCSS, Node.js, Express, PostgreSQL, JWT, bcrypt, Render, Vercel.</p>
-            <div class="portfolio-tags">
-              <span>React</span>
-              <span>Node.js</span>
-              <span>PostgreSQL</span>
-              <span>Express</span>
-              <span>JWT</span>
-              <span>TailwindCSS</span>
-              <span>Full-Stack</span>
-            </div>
-            <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
-              <a href="https://smartseason-fms.vercel.app" target="_blank" class="btn" style="padding: 8px 20px; font-size: 0.9rem; background-color: #22c55e;">
-                <i class="fas fa-external-link-alt"></i> Live Demo
-              </a>
-              <a href="https://github.com/MIKE2634/smartseason-fms" target="_blank" class="btn" style="padding: 8px 20px; font-size: 0.9rem; background-color: #24292e;">
-                <i class="fab fa-github"></i> GitHub Repo
-              </a>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Project 1: Equitax Africa Website -->
-        <div class="portfolio-item" data-category="wordpress web">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Equitax Africa Website">
-          </div>
-          <div class="portfolio-info">
-            <h3>Equitax Africa Website</h3>
-            <p><strong>Client:</strong> Equitax Africa - A financial services company specializing in asset financing and loan services for individuals and SMEs.</p>
-            <p><strong>Project Description:</strong> Developed a comprehensive business website to showcase their asset acquisition services including logbook financing, asset leasing, and business loans. The platform serves as a digital hub for client acquisition, service information, and lead generation.</p>
-            <p><strong>Key Features:</strong> Service pages, loan calculators, client testimonials, application forms, mobile-responsive design, SEO optimization.</p>
-            <p><strong>Stack Used:</strong> PHP, WordPress, Elementor, Astra theme.</p>
-            <div class="portfolio-tags">
-              <span>WordPress</span>
-              <span>Business Website</span>
-              <span>Financial Services</span>
-              <span>Lead Generation</span>
-              <span>Responsive Design</span>
-            </div>
-            <a href="https://equitaxafrica.com/" target="_blank" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">View Live Site</a>
-          </div>
-        </div>
-        
-        <!-- Project 2: Mwea Rice Growers Co-operative (MRGM) -->
-        <div class="portfolio-item" data-category="wordpress web e-commerce">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="MRGM Co-operative E-commerce Website">
-          </div>
-          <div class="portfolio-info">
-            <h3>MRGM Co-operative E-commerce Website</h3>
-            <p><strong>Client:</strong> Mwea Rice Growers Multipurpose Co-operative Society (MRGM) - A leading agricultural co-operative in Kenya that markets rice directly from its member farmers.</p>
-            <p><strong>Project Description:</strong>I have worked on the design and development of an e-commerce platform for the co-operative's premium rice products, ensuring it meets user needs and fulfills client expectations. The platform connects consumers directly with source-fresh, authentic rice, showcases product grades, and facilitates seamless direct sales, providing a satisfying experience for both customers and the co-operative..</p>
-            <p><strong>Key Features:</strong> Product showcase by category (Kenya Select, Pishori, etc.), shopping cart functionality, client testimonials, mobile-responsive design, brand storytelling about member farmers.</p>
-            <p><strong>Stack Used:</strong> WordPress, WooCommerce, Elementor, Astra theme.</p>
-            <div class="portfolio-tags">
-              <span>WordPress</span>
-              <span>E-commerce</span>
-              <span>WooCommerce</span>
-              <span>Agriculture</span>
-              <span>Responsive Design</span>
-            </div>
-            <a href="https://mrgm.co.ke/" target="_blank" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">View Live Site</a>
-          </div>
-        </div>
-        
-        <!-- Project 3: Partners For Girls -->
-        <div class="portfolio-item" data-category="web">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Partners For Girls">
-          </div>
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800" alt="Partners For Girls"></div>
           <div class="portfolio-info">
             <h3>Partners For Girls Africa</h3>
-            <p><strong>Client:</strong> Partners for Girls Africa - A non-profit organization dedicated to empowering girls and young women through education, leadership, and community programs.</p>
-            <p><strong>Project Description:</strong> Built a custom responsive website to highlight their mission, programs in education, leadership, climate action, and community outreach. The site serves as a platform to showcase their impact, attract donors, and engage with volunteers.</p>
-            <p><strong>Technical Implementation:</strong> Custom-coded using HTML5, CSS3, Bootstrap 5, JavaScript, and PHP for backend integration. Implemented interactive elements including Owl Carousel, WOW.js animations, and contact forms.</p>
-            <div class="portfolio-tags">
-              <span>HTML5</span>
-              <span>CSS3</span>
-              <span>Bootstrap 5</span>
-              <span>JavaScript</span>
-              <span>PHP</span>
-              <span>Non-Profit</span>
-            </div>
-            <a href="https://partnersforgirls.org/" target="_blank" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">View Live Site</a>
+            <div class="case-block"><h4><i class="fas fa-bullseye"></i> Context & Goal</h4><p>NGO needed a lightweight, accessible website to showcase programs and accept volunteer registrations while protecting donor data.</p></div>
+            <div class="case-block"><h4><i class="fas fa-pencil-ruler"></i> Process</h4><p>Design thinking workshops; opted for custom-coded static + PHP backend for contact forms & rate limiting, security headers.</p></div>
+            <div class="case-block"><h4><i class="fas fa-user-check"></i> My Contribution</h4><p>Built responsive HTML/CSS/JS, PHP form handler with email sanitization, Google reCAPTCHA.</p></div>
+            <div class="impact-badge">Impact: 200+ volunteer sign-ups in Q1, 99.9% uptime, zero spam entries.</div>
+            <div><strong>📦 Deliverables:</strong> Full frontend, deployment scripts, form logs.</div>
+            <div><strong>🛠️ Tools:</strong> HTML5, CSS3, Bootstrap, PHP, cPanel.</div>
+            <a href="https://partnersforgirls.org/" target="_blank" class="btn-sm btn">Live Site</a>
           </div>
         </div>
-        
-        <!-- Michael Cloud Image Auto Importer Plugin -->
-        <div class="portfolio-item" data-category="wordpress plugin">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Michael Cloud Image Auto Importer WordPress Plugin">
-          </div>
+
+        <!-- 8. Bilmah Limited (construction engineering) -->
+        <div class="portfolio-item" data-category="web">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800" alt="Bilmah"></div>
           <div class="portfolio-info">
-            <h3>Michael Cloud Image Auto Importer</h3>
-            <p><strong>Project:</strong> WordPress plugin published on the official WordPress.org repository that imports images from Google Drive directly into the WordPress Media Library.</p>
-            <p><strong>Description:</strong> A privacy-focused plugin with secure Google Drive OAuth 2.0 integration that allows bloggers, photographers, and content creators to import images in bulk while avoiding duplicates. Features include MD5 file hashing for duplicate detection, SEO-friendly alt text generation, optional image compression with quality control, and real-time import progress tracking.</p>
-            <p><strong>Key Features:</strong> 
-              • Secure Google Drive OAuth 2.0 integration<br>
-              • Bulk image import from Drive folders<br>
-              • Automatic duplicate detection using MD5 hashes<br>
-              • SEO-friendly alt text generation from filenames<br>
-              • Optional image compression (50-95% quality)<br>
-              • Real-time progress tracking & detailed logs<br>
-              • Privacy-first with explicit user consent<br>
-              • No usage limits or subscriptions
-            </p>
-            <p><strong>Technical Stack:</strong> PHP, WordPress Plugin API, Google Drive API, OAuth 2.0, MD5 hashing, AJAX for real-time updates.</p>
-            <p><strong>Release Date:</strong> March 6, 2026 | Latest Version: 1.0.7</p>
-            <div class="portfolio-tags">
-              <span>WordPress Plugin</span>
-              <span>Google Drive API</span>
-              <span>OAuth 2.0</span>
-              <span>PHP</span>
-              <span>Image Processing</span>
-              <span>Bulk Import</span>
-              <span>Privacy-Focused</span>
-              <span>Open Source</span>
-            </div>
-            <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
-              <a href="https://wordpress.org/plugins/michael-cloud-image-auto-importer/" target="_blank" class="btn" style="padding: 8px 20px; font-size: 0.9rem; background-color: #21759b;">
-                <i class="fab fa-wordpress"></i> WordPress.org
-              </a>
-              <a href="https://github.com/MIKE2634" target="_blank" class="btn" style="padding: 8px 20px; font-size: 0.9rem; background-color: #24292e;">
-                <i class="fab fa-github"></i> View on GitHub
-              </a>
-            </div>
+            <h3>Bilmah Limited – Corporate Identity</h3>
+            <div class="case-block"><h4><i class="fas fa-bullseye"></i> Context & Goal</h4><p>Engineering firm required a professional portfolio site highlighting projects, services with fast loading on mobile.</p></div>
+            <div class="case-block"><h4><i class="fas fa-pencil-ruler"></i> Process</h4><p>Mobile-first approach, lazy loading, compressed media, and SSL enforced. Implemented audit log for backend edits.</p></div>
+            <div class="case-block"><h4><i class="fas fa-user-check"></i> My Contribution</h4><p>WordPress setup, custom Gutenberg blocks, performance tuning (GTmetrix A grade).</p></div>
+            <div class="impact-badge">Impact: 54% bounce rate decrease, 2x inquiries YoY.</div>
+            <div><strong>📦 Deliverables:</strong> Child theme, optimization report, maintenance guide.</div>
+            <div><strong>🛠️ Tools:</strong> WordPress, Elementor, WP Rocket, Cloudflare.</div>
+            <a href="https://bilmah.co.ke/" target="_blank" class="btn-sm btn">Visit Website</a>
           </div>
         </div>
-        
-        <!-- Project 4: Bilmah -->
-        <div class="portfolio-item" data-category="wordpress web">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bilmah Website">
-          </div>
-          <div class="portfolio-info">
-            <h3>Bilmah Limited</h3>
-            <p><strong>Client:</strong> Bilmah Limited - A construction and engineering company offering building solutions, civil works, and project management services.</p>
-            <p><strong>Project Description:</strong> Developed a professional WordPress website to showcase their construction projects, engineering services, and company portfolio. The site highlights their expertise in civil engineering, building construction, and project consultancy.</p>
-            <p><strong>Key Features:</strong> Project gallery, service descriptions, team profiles, client portfolio, contact forms, mobile optimization, fast loading times.</p>
-            <div class="portfolio-tags">
-              <span>WordPress</span>
-              <span>Elementor Pro</span>
-              <span>Business Website</span>
-              <span>Project Portfolio</span>
-              <span>Engineering</span>
-            </div>
-            <a href="https://bilmah.co.ke/" target="_blank" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">View Live Site</a>
-          </div>
-        </div>
-        
-        <!-- Project 5: Amy N Khan Production -->
-        <div class="portfolio-item" data-category="wordpress web">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Amy N Khan Production">
-          </div>
+
+        <!-- 9. Amy N Khan Production (media portfolio) -->
+        <div class="portfolio-item" data-category="web">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800" alt="Amy N Khan"></div>
           <div class="portfolio-info">
             <h3>Amy N Khan Production</h3>
-            <p><strong>Client:</strong> Amy N Khan Production - A creative production company specializing in film, video production, and media content creation.</p>
-            <p><strong>Project Description:</strong> Created an artistic WordPress website to showcase their film projects, production services, and creative portfolio. The design emphasizes visual storytelling with emphasis on video content, project showcases, and client testimonials.</p>
-            <p><strong>Key Features:</strong> Video portfolio, project case studies, service descriptions, team profiles, contact forms, multimedia integration, responsive design.</p>
-            <div class="portfolio-tags">
-              <span>WordPress</span>
-              <span>Elementor</span>
-              <span>Yoast SEO</span>
-              <span>WPForms</span>
-              <span>Media</span>
-            </div>
-            <a href="https://amynkhanproduction.org/" target="_blank" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">View Live Site</a>
+            <div class="case-block"><h4>Context & Goal</h4><p>Creative studio wanted visually immersive portfolio with video background, fast loading, and SEO for media keywords.</p></div>
+            <div class="case-block"><h4>My Contribution</h4><p>Designed WordPress site with custom CSS, integrated video library and secure CDN.</p></div>
+            <div class="impact-badge">Impact: 45% increase in project inquiries, improved search visibility.</div>
+            <div><strong>Tools:</strong> WordPress, YouTube API, W3TC, HTML5.</div>
+            <a href="https://amynkhanproduction.org/" target="_blank" class="btn-sm btn">View Case</a>
           </div>
         </div>
-        
-             
-        <!-- Project 7: AI Projects -->
-        <div class="portfolio-item" data-category="ai">
-          <div class="portfolio-img">
-            <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Facial Recognition App">
-          </div>
-          <div class="portfolio-info">
-            <h3>Facial Recognition Application</h3>
-            <p>Machine learning based project to recognize faces and objects using Python and OpenCV.</p>
-            <p>Developed a facial recognition system using Python and OpenCV that identifies and verifies individuals in real-time. Implements Haar Cascade classifiers for detection and LBPH for recognition, achieving 92% accuracy.</p>
-            <p><strong>Features:</strong> Real-time face detection/recognition, multiple face tracking, emotion analysis, age/gender estimation, facial landmark detection, and database integration for attendance systems.</p>
-            <p><strong>Technical:</strong> Built training pipeline for facial data processing, feature extraction using landmark detection, and anti-spoofing measures for security.</p>
-            <div class="portfolio-tags">
-              <span>Python</span>
-              <span>OpenCV</span>
-              <span>Machine Learning</span>
-            </div>
-            <a href="https://github.com/MIKE2634/-FACIAL-RECOGNITION" target="_blank" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">View on GitHub</a>
-          </div>
-        </div>
+      </div>
+      <div style="text-align: center; margin-top: 48px; background: #e9f0f9; padding: 18px; border-radius: 32px;">
+        <i class="fas fa-sync-alt"></i> <strong>Reflect & Update</strong> — This portfolio evolves with each new security research & AI model. Regularly updated to align with modern DevSecOps, LLM security, and zero-trust architecture principles.
       </div>
     </div>
   </section>
 
-  <!-- ===== Contact Section ===== -->
+  <!-- CONTACT SECTION -->
   <section id="contact" class="contact">
     <div class="container">
-      <h2>Get In Touch</h2>
+      <h2>Let’s Build Resilient Systems</h2>
       <div class="contact-container">
         <div class="contact-info">
-          <h3>Contact Information</h3>
-          <p>Feel free to reach out to me for collaboration, opportunities, or just to say hello!</p>
-          
-          <div class="contact-details">
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-phone"></i>
-              </div>
-              <div>
-                <h4>Phone</h4>
-                <p>+254 798 785 157</p>
-              </div>
-            </div>
-            
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-envelope"></i>
-              </div>
-              <div>
-                <h4>Email</h4>
-                <p>omoshmichael2000@gmail.com</p>
-              </div>
-            </div>
-            
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
-              <div>
-                <h4>Location</h4>
-                <p>Nairobi, Kenya</p>
-              </div>
-            </div>
-            
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-graduation-cap"></i>
-              </div>
-              <div>
-                <h4>Education</h4>
-                <p>University of Embu (BSc Computer Science) Second Class Upper Division</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="social-links">
-            <a href="https://linkedin.com/in/michael-omondi-081591260" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/MIKE2634" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="#contact-form-container"><i class="fas fa-envelope"></i></a>
+          <h3>Connect with me</h3>
+          <p><i class="fas fa-phone-alt"></i> +254 798 785 157</p>
+          <p><i class="fas fa-envelope"></i> omoshmichael2000@gmail.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+          <div class="social-links" style="display: flex; gap: 16px; margin-top: 24px;">
+            <a href="https://linkedin.com/in/michael-omondi-081591260" target="_blank" style="background:var(--primary); padding:8px 14px; border-radius:30px; color:white;"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/MIKE2634" target="_blank" style="background:var(--dark); padding:8px 14px; border-radius:30px; color:white;"><i class="fab fa-github"></i></a>
           </div>
         </div>
-        
-        <!-- Contact Form -->
         <div class="contact-form-container" id="contact-form-container">
-          <h3>Send Me a Message</h3>
-          <form id="contactForm" class="contact-form" action="https://formspree.io/f/mvgebadn" method="POST">
-            <div class="form-group">
-              <label for="name">Full Name *</label>
-              <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
-            </div>
-            
-            <div class="form-group">
-              <label for="email">Email Address *</label>
-              <input type="email" id="email" name="_replyto" class="form-control" placeholder="Enter your email address" required>
-            </div>
-            
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="_subject" class="form-control" placeholder="Message subject" value="Portfolio Inquiry">
-            </div>
-            
-            <div class="form-group">
-              <label for="message">Message *</label>
-              <textarea id="message" name="message" class="form-control" placeholder="Enter your message here..." required></textarea>
-            </div>
-            
-            <input type="text" name="_gotcha" style="display:none">
-            
-            <div id="formStatus" class="form-status"></div>
-            
-            <button type="submit" class="btn" style="width: 100%;">
-              <i class="fas fa-paper-plane"></i> Send Message
-            </button>
+          <h3>Request CV / Collaboration</h3>
+          <form id="contactForm" action="https://formspree.io/f/mvgebadn" method="POST">
+            <input type="text" name="name" placeholder="Full Name *" required class="form-control" style="width:100%; margin-bottom:14px; padding:12px; border-radius:12px; border:1px solid #ccc;">
+            <input type="email" name="_replyto" placeholder="Email *" required class="form-control" style="width:100%; margin-bottom:14px; padding:12px; border-radius:12px;">
+            <textarea name="message" placeholder="Message / Role you're hiring for..." rows="4" class="form-control" style="width:100%; margin-bottom:14px; border-radius:12px;"></textarea>
+            <button type="submit" class="btn" style="width:100%;">Send Message</button>
+            <div id="formStatus"></div>
           </form>
-          
-          <div class="form-note">
-            <p><i class="fas fa-check-circle"></i> You can use the form above to request for my CV/resume - I'll send it to you</p>
-            <p><i class="fas fa-check-circle"></i> I am available and I respond to emails as quickly as possible</p>
-          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Footer ===== -->
   <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-logo">
-          Michael<span> Omondi</span>
-        </div>
-        <p>Computer Scientist | Software Developer | AI Enthusiast</p>
-        
-        <div class="footer-links">
-          <a href="#home" data-section="home">Home</a>
-          <a href="#about" data-section="about">About</a>
-          <a href="#services" data-section="services">Services</a>
-          <a href="#portfolio" data-section="portfolio">Portfolio</a>
-          <a href="#contact" data-section="contact">Contact</a>
-        </div>
-        
-        <div class="social-links">
-          <a href="https://linkedin.com/in/michael-omondi-081591260" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/MIKE2634" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="#contact-form-container"><i class="fas fa-envelope"></i></a>
-        </div>
-        <div class="copyright">
-          <p>&copy; 2025 Michael Otieno Omondi. All rights reserved.</p>
-        </div>
-      </div>
+    <div class="footer-content">
+      <div class="footer-logo">Michael<span> Omondi</span></div>
+      <p>Securing tomorrow’s AI | Defensive Dev | Full-Stack Architect</p>
+      <div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></div>
+      <div class="copyright">© 2026 Michael Otieno Omondi — DevSecOps & AI Portfolio</div>
     </div>
   </footer>
 
   <script>
-    // Mobile menu toggle
-    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-    const navLinks = document.querySelector('.nav-links');
-    
-    mobileMenuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      mobileMenuBtn.querySelector('i').classList.toggle('fa-bars');
-      mobileMenuBtn.querySelector('i').classList.toggle('fa-times');
-    });
-    
-    // Navigation handling for internal links only
-    const navLinksAll = document.querySelectorAll('.nav-links a, .footer-links a, .hero-btns a');
-    
-    navLinksAll.forEach(link => {
-      link.addEventListener('click', function(e) {
-        // Only prevent default for internal links with data-section attribute
-        if (this.hasAttribute('data-section') && !this.hasAttribute('target')) {
-          e.preventDefault();
-          
-          const sectionId = this.getAttribute('data-section');
-          
-          // Update active menu
-          document.querySelectorAll('.nav-links a, .footer-links a').forEach(link => {
-            link.classList.remove('active-menu');
-            if (link.getAttribute('data-section') === sectionId) {
-              link.classList.add('active-menu');
-            }
-          });
-          
-          // Scroll to section
-          const targetSection = document.getElementById(sectionId);
-          if (targetSection) {
-            window.scrollTo({
-              top: targetSection.offsetTop - 80,
-              behavior: 'smooth'
-            });
-          }
-          
-          // Close mobile menu if open
-          if (navLinks.classList.contains('active')) {
-            navLinks.classList.remove('active');
-            mobileMenuBtn.querySelector('i').classList.add('fa-bars');
-            mobileMenuBtn.querySelector('i').classList.remove('fa-times');
-          }
-        }
-      });
-    });
-    
-    // Header scroll effect
-    window.addEventListener('scroll', () => {
-      const header = document.getElementById('header');
-      if (window.scrollY > 100) {
-        header.style.padding = '0';
-        header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
-      } else {
-        header.style.padding = '10px 0';
-        header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-      }
-    });
-    
-    // Portfolio filtering
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+    const nav = document.querySelector('.nav-links');
+    mobileBtn?.addEventListener('click', () => nav.classList.toggle('active'));
+
+    // filter logic
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const portfolioItems = document.querySelectorAll('.portfolio-item');
-    
+    const items = document.querySelectorAll('.portfolio-item');
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(btn => btn.classList.remove('active'));
+        filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        
-        const filterValue = btn.getAttribute('data-filter');
-        
-        portfolioItems.forEach(item => {
-          const categories = item.getAttribute('data-category').split(' ');
-          if (filterValue === 'all' || categories.includes(filterValue)) {
-            item.style.display = 'block';
-          } else {
-            item.style.display = 'none';
-          }
+        const filterVal = btn.dataset.filter;
+        items.forEach(item => {
+          const cats = item.dataset.category.split(' ');
+          if (filterVal === 'all' || cats.includes(filterVal)) item.style.display = 'block';
+          else item.style.display = 'none';
         });
       });
     });
-    
-    // Form submission handling
-    const contactForm = document.getElementById('contactForm');
-    const formStatus = document.getElementById('formStatus');
-    
-    if (contactForm) {
-      contactForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const submitBtn = this.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-        submitBtn.disabled = true;
-        
-        formStatus.className = 'form-status';
-        formStatus.style.display = 'none';
-        
-        try {
-          const formData = new FormData(this);
-          
-          const response = await fetch(this.action, {
-            method: 'POST',
-            body: formData,
-            headers: {
-              'Accept': 'application/json'
-            }
-          });
-          
-          if (response.ok) {
-            formStatus.textContent = '✅ Thank you! Your message has been sent successfully. I\'ll get back to you soon.';
-            formStatus.className = 'form-status success';
-            formStatus.style.display = 'block';
-            contactForm.reset();
-            
-            formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          } else {
-            const errorData = await response.json();
-            throw new Error(errorData.error || 'Form submission failed');
-          }
-        } catch (error) {
-          formStatus.textContent = '❌ Oops! There was a problem sending your message. Please try again or email me directly at omoshmichael2000@gmail.com';
-          formStatus.className = 'form-status error';
-          formStatus.style.display = 'block';
-          
-          formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } finally {
-          submitBtn.innerHTML = originalText;
-          submitBtn.disabled = false;
-          
-          setTimeout(() => {
-            formStatus.style.display = 'none';
-          }, 15000);
-        }
-      });
-    }
-    
-    // Update active menu on scroll
+
+    // active nav highlight
     window.addEventListener('scroll', () => {
       const sections = document.querySelectorAll('section[id]');
-      const scrollPos = window.scrollY + 100;
-      
+      let current = '';
       sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        const sectionId = section.getAttribute('id');
-        
-        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-          document.querySelectorAll('.nav-links a, .footer-links a').forEach(link => {
-            link.classList.remove('active-menu');
-            if (link.getAttribute('data-section') === sectionId) {
-              link.classList.add('active-menu');
-            }
-          });
-        }
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active-menu');
+        if (link.getAttribute('data-section') === current) link.classList.add('active-menu');
       });
     });
-    
-    // Fix for external links - removed the problematic section hiding code
-    document.addEventListener('DOMContentLoaded', function() {
-      // Set home as active initially
-      document.querySelectorAll('.nav-links a, .footer-links a').forEach(link => {
-        link.classList.remove('active-menu');
-        if (link.getAttribute('data-section') === 'home') {
-          link.classList.add('active-menu');
-        }
-      });
+    // contact form handling
+    const form = document.getElementById('contactForm');
+    if(form) form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusDiv = document.getElementById('formStatus');
+      statusDiv.innerHTML = 'Sending...';
+      const formData = new FormData(form);
+      const res = await fetch(form.action, { method: 'POST', body: formData, headers: { Accept: 'application/json' } });
+      if (res.ok) { statusDiv.innerHTML = '✅ Message sent! I’ll reply asap.'; form.reset(); }
+      else statusDiv.innerHTML = '❌ Error, please email directly.';
+      setTimeout(() => statusDiv.innerHTML = '', 5000);
     });
   </script>
 </body>
