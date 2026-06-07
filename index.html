@@ -330,7 +330,7 @@
 </header>
 
 <main>
-  <!-- Hero section (strong) -->
+  <!-- Hero section -->
   <section id="home" class="hero">
     <div class="container">
       <div class="hero-content">
@@ -344,7 +344,7 @@
     </div>
   </section>
 
-  <!-- Impact section (metrics, automation, deployments) -->
+  <!-- Impact section -->
   <section id="impact">
     <div class="container">
       <h2>⚡ Impact & Achievements</h2>
@@ -362,7 +362,7 @@
     </div>
   </section>
 
-  <!-- Portfolio section: WordPress plugin FIRST (stronger) -->
+  <!-- Portfolio section -->
   <section id="portfolio">
     <div class="container">
       <h2>📌 Featured Projects</h2>
@@ -373,7 +373,24 @@
         <button class="filter-btn" data-filter="ai">AI & Security</button>
       </div>
       <div class="portfolio-grid">
-        <!-- 1. WORDPRESS PLUGIN (strongest, placed first) -->
+        <!-- NEW: Ikonex Academy Student Management System -->
+        <div class="portfolio-item" data-category="web">
+          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format" alt="Student Management System"></div>
+          <div class="portfolio-info">
+            <h3>Ikonex Academy SMS</h3>
+            <div class="probl-sol">
+              <p><strong>⚡ Problem:</strong> Schools lack centralized system to manage students, classes, subjects, and exam scores efficiently.</p>
+              <p><strong>✅ Solution:</strong> Full-stack management system with class streams, student registration, subject management, automatic Kenya grading (A-E), and class ranking.</p>
+            </div>
+            <div class="tech-stack"><span>Next.js 14</span><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span><span>Tailwind CSS</span><span>Vercel</span></div>
+            <div class="demo-links">
+              <a href="https://student-management-system-bj3a.vercel.app" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              <a href="https://github.com/MIKE2634/Student-Management-System" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. WORDPRESS PLUGIN -->
         <div class="portfolio-item" data-category="plugin">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&auto=format" alt="Cloud Image Importer"></div>
           <div class="portfolio-info">
@@ -385,7 +402,7 @@
           </div>
         </div>
 
-        <!-- 2. SmartSeason Field Monitoring (FullStack + security) -->
+        <!-- 2. SmartSeason Field Monitoring -->
         <div class="portfolio-item" data-category="web">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800" alt="SmartSeason"></div>
           <div class="portfolio-info">
@@ -397,7 +414,7 @@
           </div>
         </div>
 
-        <!-- 3. AI Network Intrusion Detection (cybersecurity + AI) -->
+        <!-- 3. AI Network Intrusion Detection -->
         <div class="portfolio-item" data-category="ai">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800" alt="NIDS"></div>
           <div class="portfolio-info">
@@ -409,7 +426,7 @@
           </div>
         </div>
 
-        <!-- 4. Equitax Africa (secure lead gen) -->
+        <!-- 4. Equitax Africa -->
         <div class="portfolio-item" data-category="web">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=800" alt="Equitax"></div>
           <div class="portfolio-info">
@@ -463,7 +480,7 @@
   <!-- Contact section -->
   <section id="contact">
     <div class="container">
-      <h2>Let’s connect</h2>
+      <h2>Let's connect</h2>
       <div class="contact-container">
         <div>
           <p><i class="fas fa-envelope"></i> omoshmichael2000@gmail.com</p>
@@ -542,7 +559,7 @@
       const fd = new FormData(form);
       const res = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       if(res.ok) {
-        statusDiv.innerHTML = '✅ Message sent — I’ll reply soon.';
+        statusDiv.innerHTML = '✅ Message sent — I'll reply soon.';
         form.reset();
       } else statusDiv.innerHTML = '❌ Error, please email directly.';
       setTimeout(() => statusDiv.innerHTML = '', 5000);
