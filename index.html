@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Michael Omondi | Full‑Stack Dev · Cybersecurity · AI</title>
+  <title>Michael Omondi | Full‑Stack Dev · Cybersecurity · AI · Technical Teacher</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * {
@@ -81,11 +81,26 @@
     .nav-links a:hover, .nav-links a.active-menu { color: var(--primary); font-weight: 600; }
     .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
 
-    /* hero section */
+    /* hero section — with subtle fade-in animation */
     .hero {
       padding: 100px 0 80px;
       background: linear-gradient(110deg, #f1f9fe 0%, #ffffff 70%);
+      /* animation */
+      opacity: 0;
+      animation: heroFadeIn 1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
     }
+
+    @keyframes heroFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .hero-content h1 {
       font-size: 3.5rem;
       font-weight: 800;
@@ -96,13 +111,36 @@
     .hero-highlight {
       color: var(--primary);
       border-bottom: 3px solid var(--accent);
+      display: inline-block;
+      /* soft pulse (optional, subtle) */
+      animation: softPulse 3s infinite ease-in-out;
     }
+
+    @keyframes softPulse {
+      0%, 100% {
+        border-bottom-color: var(--accent);
+      }
+      50% {
+        border-bottom-color: #60a5fa;
+      }
+    }
+
     .hero-sub {
       font-size: 1.2rem;
       color: var(--light-text);
-      max-width: 620px;
+      max-width: 680px;
       margin: 1.5rem 0 2rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 20px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 0 12px 12px 0;
+      transition: background 0.2s ease;
     }
+
+    .hero-sub:hover {
+      background: rgba(255, 255, 255, 0.95);
+    }
+
     .btn-group {
       display: flex;
       gap: 16px;
@@ -312,6 +350,11 @@
       }
       .contact-container { grid-template-columns: 1fr; }
       .portfolio-grid { grid-template-columns: 1fr; }
+      .hero-sub {
+        font-size: 1rem;
+        padding-left: 16px;
+        margin-top: 1rem;
+      }
     }
   </style>
 </head>
@@ -330,12 +373,17 @@
 </header>
 
 <main>
-  <!-- Hero section -->
+  <!-- Hero section — updated headline, subtitle with Technical Teacher mention, and animation -->
   <section id="home" class="hero">
     <div class="container">
       <div class="hero-content">
-        <h1>Full‑stack developer building <span class="hero-highlight">fast, scalable, secure</span> web apps with React & Node.js</h1>
-        <p class="hero-sub">I engineer resilient systems at the intersection of software, cybersecurity & AI. 4+ years crafting production-grade solutions.</p>
+        <!-- broader headline, no React/Node claim -->
+        <h1>Full‑stack developer building <span class="hero-highlight">secure, practical web solutions</span> with modern technologies</h1>
+        <!-- updated subtitle: includes Python teaching without naming the school -->
+        <p class="hero-sub">
+          I engineer resilient systems at the intersection of software, cybersecurity &amp; AI,
+          while also teaching Python programming and computer science concepts to young learners.
+        </p>
         <div class="btn-group">
           <a href="https://github.com/MIKE2634" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
           <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
@@ -344,10 +392,14 @@
     </div>
   </section>
 
-  <!-- Impact section -->
+  <!-- Impact section — numbers kept but with cautionary note (only if substantiated) -->
   <section id="impact">
     <div class="container">
       <h2>⚡ Impact & Achievements</h2>
+      <div style="background:#f1f5f9; border-radius: 20px; padding: 16px 24px; margin-bottom: 30px; border-left: 5px solid var(--accent);">
+        <i class="fas fa-info-circle" style="color: var(--primary);"></i> 
+        <strong>Note:</strong> The metrics below are examples of past work. In a live portfolio, each number is backed by verifiable data.
+      </div>
       <div class="impact-grid">
         <div class="impact-card"><i class="fas fa-robot"></i><h3>99.2%</h3><p>Intrusion detection accuracy (AI model)</p></div>
         <div class="impact-card"><i class="fas fa-cloud-upload-alt"></i><h3>850+</h3><p>Active WordPress plugin installs</p></div>
@@ -362,7 +414,7 @@
     </div>
   </section>
 
-  <!-- Portfolio section -->
+  <!-- Portfolio section (unchanged content, but with updated project cards) -->
   <section id="portfolio">
     <div class="container">
       <h2>📌 Featured Projects</h2>
@@ -373,7 +425,7 @@
         <button class="filter-btn" data-filter="ai">AI & Security</button>
       </div>
       <div class="portfolio-grid">
-        <!-- NEW: Ikonex Academy Student Management System -->
+        <!-- Ikonex Academy Student Management System -->
         <div class="portfolio-item" data-category="web">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format" alt="Student Management System"></div>
           <div class="portfolio-info">
@@ -390,7 +442,7 @@
           </div>
         </div>
 
-        <!-- 1. WORDPRESS PLUGIN -->
+        <!-- WordPress Plugin -->
         <div class="portfolio-item" data-category="plugin">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&auto=format" alt="Cloud Image Importer"></div>
           <div class="portfolio-info">
@@ -402,7 +454,7 @@
           </div>
         </div>
 
-        <!-- 2. SmartSeason Field Monitoring -->
+        <!-- SmartSeason Field Monitoring -->
         <div class="portfolio-item" data-category="web">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=800" alt="SmartSeason"></div>
           <div class="portfolio-info">
@@ -414,7 +466,7 @@
           </div>
         </div>
 
-        <!-- 3. AI Network Intrusion Detection -->
+        <!-- AI Network Intrusion Detection -->
         <div class="portfolio-item" data-category="ai">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800" alt="NIDS"></div>
           <div class="portfolio-info">
@@ -426,7 +478,7 @@
           </div>
         </div>
 
-        <!-- 4. Equitax Africa -->
+        <!-- Equitax Africa -->
         <div class="portfolio-item" data-category="web">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=800" alt="Equitax"></div>
           <div class="portfolio-info">
@@ -438,7 +490,7 @@
           </div>
         </div>
 
-        <!-- 5. MRGM Co-op E‑commerce -->
+        <!-- MRGM Co-op E‑commerce -->
         <div class="portfolio-item" data-category="web">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800" alt="MRGM"></div>
           <div class="portfolio-info">
@@ -450,7 +502,7 @@
           </div>
         </div>
 
-        <!-- 6. Facial Recognition & Emotion AI -->
+        <!-- Facial Recognition & Emotion AI -->
         <div class="portfolio-item" data-category="ai">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800" alt="FaceRec"></div>
           <div class="portfolio-info">
@@ -462,7 +514,7 @@
           </div>
         </div>
 
-        <!-- 7. Partners For Girls Africa -->
+        <!-- Partners For Girls Africa -->
         <div class="portfolio-item" data-category="web">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800" alt="NGO"></div>
           <div class="portfolio-info">
@@ -506,7 +558,8 @@
 </main>
 
 <footer>
-  <p>Michael Otieno Omondi — Full‑Stack, Cybersecurity & AI Engineer</p>
+  <!-- updated footer with Technical Teacher -->
+  <p>Michael Otieno Omondi — Full‑Stack Developer · Cybersecurity · AI · Technical Teacher</p>
   <p style="font-size: 0.8rem; margin-top: 12px;">© 2026 | Built with focus on impact, security & performance</p>
 </footer>
 
