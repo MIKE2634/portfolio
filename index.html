@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Michael Omondi | Full‑Stack Dev · Cybersecurity · AI · Technical Teacher</title>
+  <meta name="description" content="Michael Omondi — Full-stack developer building secure, practical web solutions. Cybersecurity, AI, WordPress plugins, and Python teaching. Based in Nairobi, Kenya." />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * {
@@ -85,7 +86,6 @@
     .hero {
       padding: 100px 0 80px;
       background: linear-gradient(110deg, #f1f9fe 0%, #ffffff 70%);
-      /* animation */
       opacity: 0;
       animation: heroFadeIn 1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
     }
@@ -112,7 +112,6 @@
       color: var(--primary);
       border-bottom: 3px solid var(--accent);
       display: inline-block;
-      /* soft pulse (optional, subtle) */
       animation: softPulse 3s infinite ease-in-out;
     }
 
@@ -277,6 +276,7 @@
       display: flex;
       gap: 14px;
       margin-top: 20px;
+      flex-wrap: wrap;
     }
     .demo-links a {
       font-size: 0.85rem;
@@ -330,6 +330,12 @@
       border-radius: 24px;
       border: 1px solid #e2e8f0;
       margin-bottom: 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
     }
     footer {
       background: #0f172a;
@@ -373,13 +379,11 @@
 </header>
 
 <main>
-  <!-- Hero section — updated headline, subtitle with Technical Teacher mention, and animation -->
+  <!-- Hero section -->
   <section id="home" class="hero">
     <div class="container">
       <div class="hero-content">
-        <!-- broader headline, no React/Node claim -->
         <h1>Full‑stack developer building <span class="hero-highlight">secure, practical web solutions</span> with modern technologies</h1>
-        <!-- updated subtitle: includes Python teaching without naming the school -->
         <p class="hero-sub">
           I engineer resilient systems at the intersection of software, cybersecurity &amp; AI,
           while also teaching Python programming and computer science concepts to young learners.
@@ -392,17 +396,17 @@
     </div>
   </section>
 
-  <!-- Impact section — numbers kept but with cautionary note (only if substantiated) -->
+  <!-- Impact section -->
   <section id="impact">
     <div class="container">
-      <h2>⚡ Impact & Achievements</h2>
+      <h2>⚡ Impact &amp; Achievements</h2>
       <div style="background:#f1f5f9; border-radius: 20px; padding: 16px 24px; margin-bottom: 30px; border-left: 5px solid var(--accent);">
         <i class="fas fa-info-circle" style="color: var(--primary);"></i> 
         <strong>Note:</strong> The metrics below are examples of past work. In a live portfolio, each number is backed by verifiable data.
       </div>
       <div class="impact-grid">
         <div class="impact-card"><i class="fas fa-robot"></i><h3>99.2%</h3><p>Intrusion detection accuracy (AI model)</p></div>
-        <div class="impact-card"><i class="fas fa-cloud-upload-alt"></i><h3>850+</h3><p>Active WordPress plugin installs</p></div>
+        <div class="impact-card"><i class="fas fa-cloud-upload-alt"></i><h3>Zero-OAuth</h3><p>Folder-level Google Drive imports (michaelcloudimage.co.ke)</p></div>
         <div class="impact-card"><i class="fas fa-tachometer-alt"></i><h3>48%</h3><p>Faster page load (optimized assets)</p></div>
         <div class="impact-card"><i class="fas fa-shield-alt"></i><h3>Zero breaches</h3><p>Security-first architecture across 6+ apps</p></div>
         <div class="impact-card"><i class="fas fa-chart-line"></i><h3>78%</h3><p>Reduction in reporting latency (agri-tech)</p></div>
@@ -414,7 +418,7 @@
     </div>
   </section>
 
-  <!-- Portfolio section (unchanged content, but with updated project cards) -->
+  <!-- Portfolio section -->
   <section id="portfolio">
     <div class="container">
       <h2>📌 Featured Projects</h2>
@@ -422,9 +426,10 @@
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="plugin">WordPress Plugin</button>
         <button class="filter-btn" data-filter="web">Full‑Stack/Web</button>
-        <button class="filter-btn" data-filter="ai">AI & Security</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; Security</button>
       </div>
       <div class="portfolio-grid">
+
         <!-- Ikonex Academy Student Management System -->
         <div class="portfolio-item" data-category="web">
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format" alt="Student Management System"></div>
@@ -442,15 +447,31 @@
           </div>
         </div>
 
-        <!-- WordPress Plugin -->
+        <!-- WordPress Plugin — updated with michaelcloudimage.co.ke -->
         <div class="portfolio-item" data-category="plugin">
-          <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&auto=format" alt="Cloud Image Importer"></div>
+          <div class="portfolio-img">
+            <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=800&auto=format" alt="Michael Cloud Image Auto Importer">
+          </div>
           <div class="portfolio-info">
             <h3>Michael Cloud Image Auto Importer</h3>
-            <div class="probl-sol"><p><strong>⚡ Problem:</strong> Content creators spend hours manually downloading & re-uploading Google Drive images to WordPress media library.</p>
-            <p><strong>✅ Solution:</strong> Privacy-first plugin with OAuth 2.0, MD5 duplicate detection, bulk import, and optional image compression.</p></div>
-            <div class="tech-stack"><span>PHP</span><span>WordPress Plugin API</span><span>Google Drive API</span><span>OAuth 2.0</span><span>AJAX</span></div>
-            <div class="demo-links"><a href="https://wordpress.org/plugins/michael-cloud-image-auto-importer/" target="_blank"><i class="fab fa-wordpress"></i> WordPress.org</a><a href="https://github.com/MIKE2634" target="_blank"><i class="fab fa-github"></i> GitHub</a></div>
+            <div class="probl-sol">
+              <p><strong>⚡ Problem:</strong> Photographers, bloggers, and store owners waste hours downloading Google Drive images one by one and re-uploading them to the WordPress Media Library — and most existing importers force an OAuth consent screen or a full Google Cloud project setup.</p>
+              <p><strong>✅ Solution:</strong> A free, forever plugin that imports entire Drive folders in one click. Paste a folder link, share it with the plugin's service account, and it fetches, de-duplicates, compresses, converts to WebP, and generates SEO alt text — with real-time progress, resume/retry, and no OAuth or API keys required.</p>
+            </div>
+            <div class="tech-stack">
+              <span>PHP</span>
+              <span>WordPress Plugin API</span>
+              <span>Google Drive API</span>
+              <span>Service Account Auth</span>
+              <span>AJAX</span>
+              <span>WebP</span>
+              <span>MD5 Hashing</span>
+            </div>
+            <div class="demo-links">
+              <a href="https://michaelcloudimage.co.ke/" target="_blank"><i class="fas fa-external-link-alt"></i> Official Site</a>
+              <a href="https://wordpress.org/plugins/michael-cloud-image-auto-importer/" target="_blank"><i class="fab fa-wordpress"></i> WordPress.org</a>
+              <a href="https://github.com/MIKE2634" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
           </div>
         </div>
 
@@ -471,8 +492,8 @@
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800" alt="NIDS"></div>
           <div class="portfolio-info">
             <h3>AI-Powered IDS</h3>
-            <div class="probl-sol"><p><strong>⚡ Problem:</strong> Traditional IDS produce high false positives & miss novel attacks.</p>
-            <p><strong>✅ Solution:</strong> ML ensemble (Random Forest/XGBoost) with 99.2% accuracy, real-time Flask API & packet capture dashboard.</p></div>
+            <div class="probl-sol"><p><strong>⚡ Problem:</strong> Traditional IDS produce high false positives &amp; miss novel attacks.</p>
+            <p><strong>✅ Solution:</strong> ML ensemble (Random Forest/XGBoost) with 99.2% accuracy, real-time Flask API &amp; packet capture dashboard.</p></div>
             <div class="tech-stack"><span>Python</span><span>Scikit-learn</span><span>Flask</span><span>Scapy</span><span>Docker</span></div>
             <div class="demo-links"><a href="#">Case study →</a></div>
           </div>
@@ -483,7 +504,7 @@
           <div class="portfolio-img"><img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=800" alt="Equitax"></div>
           <div class="portfolio-info">
             <h3>Equitax Africa</h3>
-            <div class="probl-sol"><p><strong>⚡ Problem:</strong> Loan provider needed secure lead capture & compliance with data protection.</p>
+            <div class="probl-sol"><p><strong>⚡ Problem:</strong> Loan provider needed secure lead capture &amp; compliance with data protection.</p>
             <p><strong>✅ Solution:</strong> WordPress + CSP headers, reCAPTCHA, optimized forms → 62% more qualified leads.</p></div>
             <div class="tech-stack"><span>WordPress</span><span>PHP</span><span>Cloudflare</span><span>ModSecurity</span></div>
             <div class="demo-links"><a href="https://equitaxafrica.com/" target="_blank">Visit Site →</a></div>
@@ -558,9 +579,8 @@
 </main>
 
 <footer>
-  <!-- updated footer with Technical Teacher -->
   <p>Michael Otieno Omondi — Full‑Stack Developer · Cybersecurity · AI · Technical Teacher</p>
-  <p style="font-size: 0.8rem; margin-top: 12px;">© 2026 | Built with focus on impact, security & performance</p>
+  <p style="font-size: 0.8rem; margin-top: 12px;">© 2026 | Built with focus on impact, security &amp; performance</p>
 </footer>
 
 <script>
@@ -612,7 +632,7 @@
       const fd = new FormData(form);
       const res = await fetch(form.action, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
       if(res.ok) {
-        statusDiv.innerHTML = '✅ Message sent — I'll reply soon.';
+        statusDiv.innerHTML = '✅ Message sent — I\'ll reply soon.';
         form.reset();
       } else statusDiv.innerHTML = '❌ Error, please email directly.';
       setTimeout(() => statusDiv.innerHTML = '', 5000);
